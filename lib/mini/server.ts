@@ -15,6 +15,7 @@ const MAX_NEW_USERS = 60; // най-много нови профили на ча
 const MAX_NEW_PER_IP = 6; // най-много нови профили на час от една и съща връзка
 const MAX_CARS = 8;
 const MAX_ENTRIES = 1000; // на потребител (Supabase връща най-много 1000 реда наведнъж)
+const MAX_PLANS = 200; // предстоящи ремонти на потребител
 const MAX_PHOTOS_ENTRY = 3; // снимки към един запис
 const MAX_PHOTOS_USER = 40; // снимки на потребител
 const MAX_PHOTO_B64 = 500000; // най-много ~370 КБ на снимка (телефонът я смалява преди качване)
@@ -22,6 +23,8 @@ const MAX_PHOTO_B64 = 500000; // най-много ~370 КБ на снимка (
 const GENS = ["classic", "r50_53", "r52", "r55", "r56", "r57", "r58", "r59", "r60", "r61", "f54", "f55", "f56", "f57", "f60", "f66", "other"];
 const VARIANTS = ["one", "one_d", "cooper", "cooper_d", "cooper_s", "cooper_sd", "jcw", "se", "other"];
 const TYPES = ["oil", "part", "service", "tires", "repair", "mod", "inspect", "other"];
+const PRIOS = ["high", "mid", "low"]; // спешно, важно, когато може
+const POS = ["fl", "fr", "rl", "rr"]; // колело/ъгъл: предно ляво, предно дясно, задно ляво, задно дясно
 
 class ApiError extends Error {
   constructor(code, status = 400) {
@@ -74,6 +77,7 @@ create table if not exists mini_entries (
   notes text not null default '',
   oil text not null default '',
   litres numeric,
+  pos text not null default '',
   created_at timestamptz not null default now()
 );
 
@@ -86,12 +90,31 @@ create table if not exists mini_photos (
   created_at timestamptz not null default now()
 );
 
+create table if not exists mini_plans (
+  id bigint generated always as identity primary key,
+  user_id bigint not null references mini_users(id) on delete cascade,
+  car_id bigint not null references mini_cars(id) on delete cascade,
+  type text not null default 'part',
+  title text not null,
+  prio text not null default 'mid',
+  due_km int,
+  due_day date,
+  est_price numeric,
+  notes text not null default '',
+  pos text not null default '',
+  created_at timestamptz not null default now()
+);
+
+alter table mini_entries add column if not exists pos text not null default '';
+
 create index if not exists mini_users_created on mini_users (created_at);
 create index if not exists mini_photos_user on mini_photos (user_id);
 create index if not exists mini_photos_entry on mini_photos (entry_id);
 create index if not exists mini_cars_user on mini_cars (user_id);
 create index if not exists mini_entries_user on mini_entries (user_id, id desc);
 create index if not exists mini_entries_car on mini_entries (car_id);
+create index if not exists mini_plans_user on mini_plans (user_id);
+create index if not exists mini_plans_car on mini_plans (car_id);
 
 -- Защита: таблиците са заключени за всички, освен за сървъра на приложението.
 -- (Без политики няма достъп през публичния ключ; сървърът ползва служебния ключ.)
@@ -99,6 +122,7 @@ alter table mini_users enable row level security;
 alter table mini_cars enable row level security;
 alter table mini_entries enable row level security;
 alter table mini_photos enable row level security;
+alter table mini_plans enable row level security;
 `;
 
 let migrating = null;
@@ -209,7 +233,8 @@ async function ensureSchema() {
   if (schemaChecked) return;
   await db.select("mini_users", "select=id,reg_ip,locked_until&limit=1");
   await db.select("mini_cars", "select=id,oil_months&limit=1");
-  await db.select("mini_entries", "select=id,litres&limit=1");
+  await db.select("mini_entries", "select=id,litres,pos&limit=1");
+  await db.select("mini_plans", "select=id,prio,pos&limit=1");
   await db.select("mini_photos", "select=id,mime&limit=1");
   schemaChecked = true;
 }
@@ -364,6 +389,15 @@ function dayStr(v) {
   return s;
 }
 
+// Позиция на частта: подмножество на четирите колела/ъгъла, пази се като "fl,fr" (винаги в един и същ ред).
+function posField(v) {
+  if (blank(v)) return "";
+  const list = Array.isArray(v) ? v : typeof v === "string" ? v.split(",") : null;
+  if (!list || list.length > 4) throw bad();
+  const set = new Set(list.map((x) => oneOf(String(x).trim(), POS)));
+  return POS.filter((x) => set.has(x)).join(",");
+}
+
 function carFields(b) {
   if (!b || typeof b !== "object") throw bad();
   return {
@@ -387,6 +421,32 @@ function entryFields(b) {
     notes: blank(b.notes) ? "" : str(b.notes, 0, 1000),
     oil: blank(b.oil) ? "" : str(b.oil, 0, 30),
     litres: optNum(b.litres, 0.1, 30),
+    pos: posField(b.pos),
+  };
+}
+
+function planDay(v) {
+  const s = String(v == null ? "" : v);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) throw bad();
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  const d = new Date(t);
+  if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) throw bad();
+  if (t < Date.UTC(2000, 0, 1) || t > Date.now() + 15 * 365 * 86400000) throw bad();
+  return s;
+}
+
+function planFields(b) {
+  if (!b || typeof b !== "object") throw bad();
+  return {
+    type: oneOf(b.type, TYPES),
+    title: str(b.title, 1, 80),
+    prio: oneOf(b.prio, PRIOS),
+    due_km: optInt(b.dueKm, 0, 2000000, null),
+    due_day: blank(b.dueDay) ? null : planDay(b.dueDay),
+    est_price: optNum(b.estPrice, 0, 1000000),
+    notes: blank(b.notes) ? "" : str(b.notes, 0, 1000),
+    pos: posField(b.pos),
   };
 }
 
@@ -396,8 +456,13 @@ const toCar = (r) => ({ id: r.id, gen: r.gen, variant: r.variant, year: r.year =
 const toEntry = (r, photos) => ({
   id: r.id, car: r.car_id, type: r.type, title: r.title, day: String(r.day).slice(0, 10),
   km: r.km == null ? null : Number(r.km), price: r.price == null ? null : Number(r.price),
-  notes: r.notes || "", oil: r.oil || "", litres: r.litres == null ? null : Number(r.litres),
+  notes: r.notes || "", oil: r.oil || "", litres: r.litres == null ? null : Number(r.litres), pos: r.pos || "",
   photos: (photos && photos[r.id]) || [],
+});
+const toPlan = (r) => ({
+  id: r.id, car: r.car_id, type: r.type, title: r.title, prio: r.prio,
+  dueKm: r.due_km == null ? null : Number(r.due_km), dueDay: r.due_day ? String(r.due_day).slice(0, 10) : null,
+  estPrice: r.est_price == null ? null : Number(r.est_price), notes: r.notes || "", pos: r.pos || "",
 });
 
 function finish(st) {
@@ -411,6 +476,7 @@ async function stateFor(user) {
   const cars = await db.select("mini_cars", "select=*&user_id=eq." + uid + "&order=id.asc&limit=" + MAX_CARS);
   const entries = await db.select("mini_entries", "select=*&user_id=eq." + uid + "&order=id.desc&limit=" + MAX_ENTRIES);
   // самите снимки не се връщат тук (тежки са): само номерата им, а браузърът ги зарежда от /api/photo
+  const plans = await db.select("mini_plans", "select=*&user_id=eq." + uid + "&order=id.asc&limit=" + MAX_PLANS);
   const pics = await db.select("mini_photos", "select=id,entry_id&user_id=eq." + uid + "&order=id.asc&limit=1000");
   const byEntry = {};
   pics.forEach((p) => { (byEntry[p.entry_id] = byEntry[p.entry_id] || []).push(p.id); });
@@ -418,6 +484,7 @@ async function stateFor(user) {
     me: { id: user.id, name: user.name, user: user.username },
     cars: cars.map(toCar),
     entries: entries.map((e) => toEntry(e, byEntry)),
+    plans: plans.map(toPlan),
   });
 }
 
@@ -558,6 +625,22 @@ const secured = {
   },
   async delentry(c) {
     await db.remove("mini_entries", "id=eq." + q(int(c.body.id, 1, 1e15)) + "&user_id=eq." + q(c.user.id));
+  },
+
+  async addplan(c) {
+    const car = await ownCar(c.user, int(c.body.car, 1, 1e15));
+    const have = await db.select("mini_plans", "select=id&user_id=eq." + q(c.user.id) + "&limit=" + MAX_PLANS);
+    if (have.length >= MAX_PLANS) throw new ApiError("limit", 409);
+    const row = (await db.insert("mini_plans", { ...planFields(c.body), car_id: car.id, user_id: c.user.id }))[0];
+    c.extra.id = row.id;
+  },
+  async editplan(c) {
+    const id = int(c.body.id, 1, 1e15);
+    const rows = await db.update("mini_plans", "id=eq." + q(id) + "&user_id=eq." + q(c.user.id), planFields(c.body));
+    if (!rows[0]) throw new ApiError("not_found", 404);
+  },
+  async delplan(c) {
+    await db.remove("mini_plans", "id=eq." + q(int(c.body.id, 1, 1e15)) + "&user_id=eq." + q(c.user.id));
   },
 
   async addphoto(c) {
