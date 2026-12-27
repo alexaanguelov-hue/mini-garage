@@ -103,10 +103,12 @@ create table if not exists mini_plans (
   est_price numeric,
   notes text not null default '',
   pos text not null default '',
+  done_day date,
   created_at timestamptz not null default now()
 );
 
 alter table mini_entries add column if not exists pos text not null default '';
+alter table mini_plans add column if not exists done_day date;
 
 create index if not exists mini_users_created on mini_users (created_at);
 create index if not exists mini_photos_user on mini_photos (user_id);
@@ -235,7 +237,7 @@ async function ensureSchema() {
   await db.select("mini_users", "select=id,reg_ip,locked_until&limit=1");
   await db.select("mini_cars", "select=id,oil_months&limit=1");
   await db.select("mini_entries", "select=id,litres,pos&limit=1");
-  await db.select("mini_plans", "select=id,prio,pos&limit=1");
+  await db.select("mini_plans", "select=id,prio,pos,done_day&limit=1");
   await db.select("mini_photos", "select=id,mime&limit=1");
   schemaChecked = true;
 }
@@ -466,6 +468,7 @@ const toPlan = (r) => ({
   id: r.id, car: r.car_id, type: r.type, title: r.title, prio: r.prio,
   dueKm: r.due_km == null ? null : Number(r.due_km), dueDay: r.due_day ? String(r.due_day).slice(0, 10) : null,
   estPrice: r.est_price == null ? null : Number(r.est_price), notes: r.notes || "", pos: r.pos || "",
+  done: r.done_day ? String(r.done_day).slice(0, 10) : null,
 });
 
 function finish(st) {
@@ -640,6 +643,12 @@ const secured = {
   async editplan(c) {
     const id = int(c.body.id, 1, 1e15);
     const rows = await db.update("mini_plans", "id=eq." + q(id) + "&user_id=eq." + q(c.user.id), planFields(c.body));
+    if (!rows[0]) throw new ApiError("not_found", 404);
+  },
+  async plantick(c) {
+    const id = int(c.body.id, 1, 1e15);
+    const patch = { done_day: c.body.done === false || c.body.done === "0" ? null : (blank(c.body.day) ? new Date().toISOString().slice(0, 10) : planDay(c.body.day)) };
+    const rows = await db.update("mini_plans", "id=eq." + q(id) + "&user_id=eq." + q(c.user.id), patch);
     if (!rows[0]) throw new ApiError("not_found", 404);
   },
   async delplan(c) {
