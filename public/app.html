@@ -271,6 +271,22 @@ svg{display:block}
 .warn.over .ico{color:var(--bad)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:380px){.odo b{font-size:38px}.quick{gap:7px}.pos{grid-template-columns:1fr;justify-items:center}}
+
+.tab{position:relative}
+.tbadge{position:absolute;top:1px;left:calc(50% + 4px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--bad);color:#fff;font:700 10.5px/17px var(--fd);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg2),0 0 10px color-mix(in srgb,var(--bad) 70%,transparent)}
+.alert{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:18px;margin-top:12px;background:color-mix(in srgb,var(--bad) 11%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 50%,transparent);animation:glow 2.8s ease-in-out infinite}
+.alert .aic{width:38px;height:38px;border-radius:12px;background:var(--bad);color:#fff;display:grid;place-items:center;flex:none}
+.alert .aic .ico{width:21px;height:21px}
+.alert .atx{display:grid;gap:3px;min-width:0;flex:1}
+.alert .atx b{font:700 15px var(--fd)}
+.alert .atx small{color:var(--mute);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alert .ach{font-size:24px;line-height:1;color:var(--bad)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 0%,transparent),0 8px 24px -10px color-mix(in srgb,var(--bad) 50%,transparent)}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--bad) 13%,transparent),0 8px 30px -6px color-mix(in srgb,var(--bad) 75%,transparent)}}
+.plan.p-high{background:color-mix(in srgb,var(--c) 7%,var(--card));border-color:color-mix(in srgb,var(--c) 45%,var(--line));animation:glow 3.2s ease-in-out infinite}
+.plan.p-mid{border-color:color-mix(in srgb,var(--c) 32%,var(--line));box-shadow:0 6px 18px -10px color-mix(in srgb,var(--c) 60%,transparent)}
+.prio.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent),0 8px 20px -8px color-mix(in srgb,var(--c) 80%,transparent)}
+.prio.p-high.on{background:color-mix(in srgb,var(--c) 16%,var(--card))}
+@media (prefers-reduced-motion:reduce){.alert,.plan.p-high{animation:none}}
 </style>
 </head>
 <body>
@@ -297,8 +313,8 @@ hello:"Здравей, <b>{0}</b>",oil_none_b:"—",oil_none_s:"Още няма 
 km_left:"{0} км",days_left:"{0} дни",over_km:"с {0} км",over_days:"с {0} дни",
 w_over:"Маслото е за смяна. Запиши новата смяна, когато я направиш.",w_soon:"Наближава време за смяна на маслото.",
 add_entry:"Нов запис",upd_km:"Обнови км",quick:"Бързо добавяне",recent:"Последни записи",all:"Всички",
-ty_oil:"Масло",ty_part:"Част",ty_service:"Сервиз",ty_tires:"Гуми",ty_repair:"Ремонт",ty_mod:"Тунинг",ty_inspect:"ГТП",ty_other:"Друго",
-dt_oil:"Смяна на масло и филтър",dt_part:"Смяна на част",dt_service:"Сервиз",dt_tires:"Гуми",dt_repair:"Ремонт",dt_mod:"Тунинг",dt_inspect:"ГТП",dt_other:"",
+ty_oil:"Масло",ty_engine:"Двигател",ty_part:"Част",ty_service:"Сервиз",ty_tires:"Гуми",ty_repair:"Ремонт",ty_mod:"Тунинг",ty_inspect:"ГТП",ty_other:"Друго",
+dt_oil:"Смяна на масло и филтър",dt_engine:"Двигател",dt_part:"Смяна на част",dt_service:"Сервиз",dt_tires:"Гуми",dt_repair:"Ремонт",dt_mod:"Тунинг",dt_inspect:"ГТП",dt_other:"",
 search_ph:"Търси в записите…",year_all:"Всички години",empty_t:"Още няма записи",empty_s:"Запиши първата смяна на масло, ремонт или нова част — и дневникът оживява.",no_match:"Нищо не съвпада с търсенето.",
 e_new:"Нов запис",e_edit:"Запис",e_type:"Вид",e_title:"Какво е направено",e_title_ph:"напр. Смяна на масло и филтър",e_day:"Дата",e_km:"Километри",e_price:"Цена (€)",e_notes:"Бележки",e_notes_ph:"Марка на частта, сервиз, номер, гаранция…",
 e_oil:"Масло (вискозитет)",e_litres:"Литри",e_photos:"Снимки (по желание)",e_addph:"Добави снимка",e_phmax:"До 3 снимки на запис.",e_car:"Кола",e_saving:"Запазвам…",e_upl:"Качвам снимка {0} от {1}…",e_del:"Изтрий записа",e_delq:"Да изтрия ли записа и снимките му?",d_edit:"Редактирай",
@@ -324,6 +340,7 @@ pos_fl:"Предно ляво",pos_fr:"Предно дясно",pos_rl:"Задн
 sg_pads_f:"Предни накладки",sg_pads_r:"Задни накладки",sg_discs_f:"Предни дискове",sg_discs_r:"Задни дискове",sg_shocks_f:"Предни амортисьори",sg_shocks_r:"Задни амортисьори",sg_arms:"Носачи и биалетки",sg_mounts:"Тампони на двигателя",sg_plugs:"Свещи",sg_air:"Въздушен филтър",sg_cabin:"Филтър на купето",sg_brakefl:"Спирачна течност",sg_coolant:"Антифриз",sg_chain:"Ангренажна верига",sg_pump:"Водна помпа и термостат",sg_gearbox:"Масло на скоростите",sg_tires:"Гуми",sg_wipers:"Чистачки",sg_battery:"Акумулатор",
 oil_h:"Масло",st_ok:"В норма",st_soon:"Скоро",st_over:"Просрочено",st_none:"Няма данни",e_plan_done:"Записано в дневника",
 f4:"Предстоящи ремонти",pos_k:"Позиция",e_required_p:"Напиши какво трябва да се смени.",
+sg_turbo:"Турбокомпресор",sg_vcg:"Гарнитура на капака на клапаните",sg_tens:"Обтегач на веригата",sh_done:"Направено",sh_todo:"Предстои",pl_prio_hint:"Спешното светва в червено и стои най-отгоре — няма как да го забравиш.",al_t:"Спешно за смяна: {0}",
 retry:"Опитай пак"
 },
 en:{
@@ -344,8 +361,8 @@ hello:"Hello, <b>{0}</b>",oil_none_b:"—",oil_none_s:"No oil change logged yet"
 km_left:"{0} km",days_left:"{0} days",over_km:"by {0} km",over_days:"by {0} days",
 w_over:"The oil is due. Log the new change when you do it.",w_soon:"An oil change is coming up.",
 add_entry:"New entry",upd_km:"Update km",quick:"Quick add",recent:"Latest entries",all:"All",
-ty_oil:"Oil",ty_part:"Part",ty_service:"Service",ty_tires:"Tires",ty_repair:"Repair",ty_mod:"Tuning",ty_inspect:"Inspection",ty_other:"Other",
-dt_oil:"Oil and filter change",dt_part:"Part replaced",dt_service:"Service",dt_tires:"Tires",dt_repair:"Repair",dt_mod:"Tuning",dt_inspect:"Inspection",dt_other:"",
+ty_oil:"Oil",ty_engine:"Engine",ty_part:"Part",ty_service:"Service",ty_tires:"Tires",ty_repair:"Repair",ty_mod:"Tuning",ty_inspect:"Inspection",ty_other:"Other",
+dt_oil:"Oil and filter change",dt_engine:"Engine work",dt_part:"Part replaced",dt_service:"Service",dt_tires:"Tires",dt_repair:"Repair",dt_mod:"Tuning",dt_inspect:"Inspection",dt_other:"",
 search_ph:"Search entries…",year_all:"All years",empty_t:"No entries yet",empty_s:"Log your first oil change, repair or new part — and the logbook comes alive.",no_match:"Nothing matches your search.",
 e_new:"New entry",e_edit:"Entry",e_type:"Type",e_title:"What was done",e_title_ph:"e.g. Oil and filter change",e_day:"Date",e_km:"Mileage",e_price:"Price (€)",e_notes:"Notes",e_notes_ph:"Part brand, garage, number, warranty…",
 e_oil:"Oil (viscosity)",e_litres:"Litres",e_photos:"Photos (optional)",e_addph:"Add photo",e_phmax:"Up to 3 photos per entry.",e_car:"Car",e_saving:"Saving…",e_upl:"Uploading photo {0} of {1}…",e_del:"Delete entry",e_delq:"Delete this entry and its photos?",d_edit:"Edit",
@@ -371,6 +388,7 @@ pos_fl:"Front left",pos_fr:"Front right",pos_rl:"Rear left",pos_rr:"Rear right",
 sg_pads_f:"Front brake pads",sg_pads_r:"Rear brake pads",sg_discs_f:"Front brake discs",sg_discs_r:"Rear brake discs",sg_shocks_f:"Front shock absorbers",sg_shocks_r:"Rear shock absorbers",sg_arms:"Control arms and ball joints",sg_mounts:"Engine mounts",sg_plugs:"Spark plugs",sg_air:"Air filter",sg_cabin:"Cabin filter",sg_brakefl:"Brake fluid",sg_coolant:"Coolant",sg_chain:"Timing chain",sg_pump:"Water pump and thermostat",sg_gearbox:"Gearbox oil",sg_tires:"Tires",sg_wipers:"Wipers",sg_battery:"Battery",
 oil_h:"Oil",st_ok:"OK",st_soon:"Soon",st_over:"Overdue",st_none:"No data",e_plan_done:"Logged in the logbook",
 f4:"Upcoming repairs",pos_k:"Position",e_required_p:"Write what needs replacing.",
+sg_turbo:"Turbocharger",sg_vcg:"Valve cover gasket",sg_tens:"Chain tensioner",sh_done:"Done",sh_todo:"Upcoming",pl_prio_hint:"Urgent glows red and stays on top, so you cannot forget it.",al_t:"Urgent to replace: {0}",
 retry:"Try again"
 }};
 /* ================= Garage Log — клиентска част ================= */
@@ -386,7 +404,7 @@ const GENS=["classic","r50_53","r52","r55","r56","r57","r58","r59","r60","r61","
 const GEN_NAME={classic:"Classic Mini",r50_53:"R50 / R53",r52:"R52",r55:"R55",r56:"R56",r57:"R57",r58:"R58",r59:"R59",r60:"R60",r61:"R61",f54:"F54",f55:"F55",f56:"F56",f57:"F57",f60:"F60",f66:"F66 / J01"};
 const GEN_SHORT={classic:"MK",r50_53:"R50/53",f66:"F66",other:"?"};
 const VARS=[["one","One"],["one_d","One D"],["cooper","Cooper"],["cooper_d","Cooper D"],["cooper_s","Cooper S"],["cooper_sd","Cooper SD"],["jcw","John Cooper Works"],["se","Electric"],["other",null]];
-const TYPES=["oil","part","service","tires","repair","mod","inspect","other"];
+const TYPES=["oil","engine","part","service","tires","repair","mod","inspect","other"];
 const genName=g=>GEN_NAME[g]||t("o_gen");
 const genShort=g=>GEN_SHORT[g]||String(g).toUpperCase();
 const varName=v=>{const x=VARS.find(a=>a[0]===v);return x&&x[1]?x[1]:t("other")};
@@ -395,6 +413,7 @@ const carShort=c=>c.nick||carTitle(c);
 const roundel=(c,sm)=>{const s=genShort(c.gen),f=(sm?.78:1)*(s.length>4?14.5:s.length>2?16:18);return `<span class="mdl${sm?" sm":""}" style="font-size:${f.toFixed(1)}px">${esc(s)}</span>`};
 const IC={
 oil:'<path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/><path d="M9.5 14a2.6 2.6 0 0 0 2.5 2.4"/>',
+engine:'<path d="M10 4.5h4M12 4.5V8"/><path d="M6.5 8h9.5l2 2.5H21V16h-3l-2 2.5H8.5L6.5 16H4v-3.5h2.5z"/><path d="M10 12.2h4"/>',
 part:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',
 service:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
 tires:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v5.6M12 15.4V21M3 12h5.6M15.4 12H21"/>',
@@ -413,6 +432,7 @@ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 
 moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',
 chev:'<path d="m6 9 6 6 6-6"/>',
 x:'<path d="M6 6l12 12M18 6 6 18"/>',
+alert:'<path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17.2v.1"/>',
 check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'
 };
 const ico=(n,c)=>`<svg class="ico ${c||""}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||""}</svg>`;
@@ -517,7 +537,8 @@ function topbar(){
   return `<header class="top"><div class="wrap"><div class="brand">${emblem()}<div>Garage<span class="r">Log</span></div></div><div style="display:flex;gap:8px;align-items:center">${c&&S.cars.length>1?`<button class="carpill" data-a="pickcar" aria-label="${t("pick_car")}"><span>${esc(carShort(c))}</span>${ico("chev")}</button>`:""}<button class="iconbtn" data-a="theme" aria-label="${t("p_theme")}">${ico(theme()==="dark"?"sun":"moon")}</button></div></div></header>`;
 }
 function tabbar(){
-  const tb=(r,i,l)=>{const on=route===r||(r==="log"&&route==="plans");return `<button class="tab ${on?"on":""}" data-a="go" data-v="${r}" ${on?'aria-current="page"':""}>${ico(i)}<span>${t(l)}</span></button>`};
+  const cc=curCar(),un=cc?urgentOf(cc).length:0;
+  const tb=(r,i,l)=>{const on=route===r||(r==="log"&&route==="plans");return `<button class="tab ${on?"on":""}" data-a="go" data-v="${r}" ${on?'aria-current="page"':""}>${ico(i)}<span>${t(l)}</span>${r==="log"&&un?`<em class="tbadge" aria-label="${t("al_t",un)}">${un}</em>`:""}</button>`};
   return `<nav class="tabs" aria-label="menu"><div class="wrap">${tb("home","home","nav_home")}${tb("log","log","nav_log")}<button class="fab" data-a="newentry" aria-label="${t("add_entry")}">${ico("plus")}</button>${tb("stats","stats","nav_stats")}${tb("me","me","nav_me")}</div></nav>`;
 }
 
@@ -588,8 +609,8 @@ const POS=["fl","fr","rl","rr"];
 let PS=[],pd=null;
 const posStr=()=>POS.filter(k=>PS.includes(k)).join(",");
 const posLabel=s=>{if(!s)return"";const a=s.split(",").filter(Boolean),k=a.join(",");const m={"fl,fr,rl,rr":"pos_all","fl,fr":"pos_front","rl,rr":"pos_rear","fl,rl":"pos_left","fr,rr":"pos_right"};return m[k]?t(m[k]):a.map(x=>t("pos_"+x)).join(" + ")};
-const posTypeOk=ty=>ty!=="oil"&&ty!=="inspect";
-const SUGG=[["pads_f","part","fl,fr"],["pads_r","part","rl,rr"],["discs_f","part","fl,fr"],["discs_r","part","rl,rr"],["shocks_f","part","fl,fr"],["shocks_r","part","rl,rr"],["arms","part","fl,fr"],["mounts","part",""],["plugs","service",""],["air","service",""],["cabin","service",""],["brakefl","service",""],["coolant","service",""],["chain","repair",""],["pump","repair",""],["gearbox","service",""],["tires","tires","fl,fr,rl,rr"],["wipers","part",""],["battery","part",""]];
+const posTypeOk=ty=>ty!=="oil"&&ty!=="inspect"&&ty!=="engine";
+const SUGG=[["pads_f","part","fl,fr"],["pads_r","part","rl,rr"],["discs_f","part","fl,fr"],["discs_r","part","rl,rr"],["shocks_f","part","fl,fr"],["shocks_r","part","rl,rr"],["arms","part","fl,fr"],["mounts","engine",""],["plugs","engine",""],["tens","engine",""],["vcg","engine",""],["turbo","engine",""],["air","service",""],["cabin","service",""],["brakefl","service",""],["coolant","service",""],["chain","engine",""],["pump","engine",""],["gearbox","service",""],["tires","tires","fl,fr,rl,rr"],["wipers","part",""],["battery","part",""]];
 function posInner(){
   const on=k=>PS.includes(k)?" on":"",cur=posStr();
   const w=k=>`<button type="button" class="wheel ${k}${on(k)}" data-a="posw" data-v="${k}" aria-label="${t("pos_"+k)}" aria-pressed="${PS.includes(k)}"></button>`;
@@ -601,6 +622,7 @@ const posHtml=()=>`<div class="pos" id="posbox">${posInner()}</div>`;
 function posRefresh(){const b=$("#posbox");if(b)b.innerHTML=posInner()}
 
 const plansOf=c=>{const o={high:0,mid:1,low:2};return(S.plans||[]).filter(p=>p.car===c.id).map(p=>({p,d:planDue(p,c)})).sort((a,b)=>o[a.p.prio]-o[b.p.prio]||(b.d.late-a.d.late)||((a.p.dueKm!=null||a.p.dueDay?0:1)-(b.p.dueKm!=null||b.p.dueDay?0:1))||a.p.id-b.p.id).map(x=>x.p)};
+const urgentOf=c=>plansOf(c).filter(p=>p.prio==="high"||planDue(p,c).late);
 function planDue(p,c){
   const out=[];let late=0;
   if(p.dueKm!=null){const left=p.dueKm-carKm(c);if(left<=0){late=1;out.push(`<span class="late">${t("pl_over_km",fmtInt(-left))}</span>`)}else out.push(`<span>${t("pl_left_km",fmtInt(left))}</span>`)}
@@ -623,6 +645,7 @@ function plansView(){
 
 function homeView(){
   const c=curCar(),info=oilInfo(c),es=entriesOf(c),ps=plansOf(c),km=carKm(c),st=info?info.state:"none";
+  const ur=urgentOf(c),alrt=ur.length?`<button class="alert" data-a="go" data-v="plans"><span class="aic">${ico("alert")}</span><span class="atx"><b>${t("al_t",ur.length)}</b><small>${ur.slice(0,2).map(p=>esc(p.title)).join(" · ")}${ur.length>2?" +"+(ur.length-2):""}</small></span><span class="ach">›</span></button>`:"";
   const warn=info&&info.state!=="ok"?`<div class="warn ${info.state==="over"?"over":""}">${ico("oil")}<span>${info.state==="over"?t("w_over"):t("w_soon")}</span></div>`:"";
   const last=info?`<div class="lastoil">${t("oil_last",fmtDay(info.last.day),info.last.km!=null?" · "+fmtInt(info.last.km)+" "+t("km"):"")}</div>`:"";
   const w=info?Math.max(3,Math.min(100,Math.round(info.pct*100))):0;
@@ -631,7 +654,7 @@ function homeView(){
 <div class="chead">${roundel(c)}<div class="cname"><h2>${esc(carTitle(c))}</h2><div>${[c.nick,c.year].filter(Boolean).map(esc).join(" · ")||"&nbsp;"}</div></div></div>
 <div class="odo" data-km="${km}" data-key="${c.id}" aria-label="${fmtInt(km)} km"><b>${fmtInt(km)}</b><span>${t("km")}</span></div>
 <div class="oil st-${st}"><div class="oilh"><span>${t("oil_h")}</span><em class="pill">${t("st_"+st)}</em></div>${oilRead(info)}<div class="prog"><i data-w="${w}"></i></div>${last}</div>
-<div class="crow"><button class="btn" data-a="newentry">${t("add_entry")}</button><button class="btn ghost" data-a="kmsheet">${t("upd_km")}</button></div></section>${warn}
+<div class="crow"><button class="btn" data-a="newentry">${t("add_entry")}</button><button class="btn ghost" data-a="kmsheet">${t("upd_km")}</button></div></section>${alrt}${warn}
 <div class="sec"><h2>${t("h_plans")}</h2>${ps.length?`<button data-a="go" data-v="plans">${t("all")}</button>`:`<button data-a="newplan">+ ${t("pl_add")}</button>`}</div>
 ${ps.length?`<div class="list">${ps.slice(0,3).map(p=>planRow(p,c)).join("")}</div>`:`<div class="card empty" style="padding:22px"><p style="margin:0">${t("h_plans_none")}</p></div>`}
 <div class="sec"><h2>${t("quick")}</h2></div><div class="quick">${TYPES.slice(0,8).map(ty=>`<button class="q" data-a="newentry" data-v="${ty}"><i>${ico(ty)}</i>${t("ty_"+ty)}</button>`).join("")}</div>
@@ -729,7 +752,7 @@ function entrySheet(e,preset,plan){
   const oils=["0W-20","0W-30","5W-30","5W-40","10W-40","10W-60"];
   const price=e?(e.price!=null?e.price:""):(plan&&plan.estPrice!=null?plan.estPrice:"");
   openSheet(`<h2>${e?t("e_edit"):t("e_new")}</h2><div class="sub" id="e-sub">${esc(carTitle(car))}</div>
-<form id="f-entry" novalidate>${S.cars.length>1&&!e?`<div class="f"><label for="e-car">${t("e_car")}</label><select id="e-car">${S.cars.map(c=>`<option value="${c.id}" ${c.id===car.id?"selected":""}>${esc(carTitle(c))}${c.nick?" · "+esc(c.nick):""}</option>`).join("")}</select></div>`:""}
+<form id="f-entry" novalidate>${!e&&(!plan||plan.seed)?`<div class="seg"><button type="button" class="on" aria-pressed="true">${t("sh_done")}</button><button type="button" data-a="toplan">${t("sh_todo")}</button></div>`:""}${S.cars.length>1&&!e?`<div class="f"><label for="e-car">${t("e_car")}</label><select id="e-car">${S.cars.map(c=>`<option value="${c.id}" ${c.id===car.id?"selected":""}>${esc(carTitle(c))}${c.nick?" · "+esc(c.nick):""}</option>`).join("")}</select></div>`:""}
 <div class="tchips">${TYPES.map(ty2=>`<button type="button" class="chip ${ed.type===ty2?"on":""}" data-a="etype" data-v="${ty2}">${ico(ty2)}${t("ty_"+ty2)}</button>`).join("")}</div>
 <div class="f"><label for="e-title">${t("e_title")}</label><input id="e-title" maxlength="80" placeholder="${esc(t("e_title_ph"))}" value="${esc(e?e.title:ed.lastDef)}"></div>
 <div class="f" id="e-posf" ${posTypeOk(ed.type)?"":"hidden"}><span class="lbl">${t("pos_t")}</span>${posHtml()}</div>
@@ -741,17 +764,17 @@ function entrySheet(e,preset,plan){
 <input id="e-files" type="file" accept="image/*" multiple hidden>
 <div class="err" id="s-err" role="alert"></div><button class="btn" type="submit" id="e-save">${t("save")}</button>${e?`<div style="height:10px"></div><button type="button" class="btn danger" data-a="delentry">${t("e_del")}</button>`:""}</form>`);
 }
-function planSheet(p){
-  const car=p?S.cars.find(c=>c.id===p.car):curCar();
-  PS=p&&p.pos?p.pos.split(","):[];
-  pd={id:p?p.id:null,car:car.id,type:p?p.type:"part",prio:p?p.prio:"mid"};
+function planSheet(p,seed){
+  const car=p?S.cars.find(c=>c.id===p.car):((seed&&S.cars.find(c=>c.id===seed.car))||curCar());
+  PS=p?(p.pos?p.pos.split(","):[]):(seed&&seed.pos?seed.pos.split(","):[]);
+  pd={id:p?p.id:null,car:car.id,type:p?p.type:(seed?seed.type:"part"),prio:p?p.prio:"mid"};
   openSheet(`<h2>${p?t("pl_edit"):t("pl_new")}</h2><div class="sub">${esc(carTitle(car))}</div>
-<form id="f-plan" novalidate>${p?"":`<div class="lbl" style="margin-bottom:8px">${t("pl_sugg")}</div><div class="tchips">${SUGG.map((x,i)=>`<button type="button" class="chip" data-a="sugg" data-i="${i}">${t("sg_"+x[0])}</button>`).join("")}</div>`}
+<form id="f-plan" novalidate>${p?"":`<div class="seg"><button type="button" data-a="toentry">${t("sh_done")}</button><button type="button" class="on" aria-pressed="true">${t("sh_todo")}</button></div><div class="lbl" style="margin-bottom:8px">${t("pl_sugg")}</div><div class="tchips">${SUGG.map((x,i)=>`<button type="button" class="chip" data-a="sugg" data-i="${i}">${t("sg_"+x[0])}</button>`).join("")}</div>`}
 ${S.cars.length>1&&!p?`<div class="f"><label for="p-car">${t("e_car")}</label><select id="p-car">${S.cars.map(c=>`<option value="${c.id}" ${c.id===car.id?"selected":""}>${esc(carTitle(c))}${c.nick?" · "+esc(c.nick):""}</option>`).join("")}</select></div>`:""}
-<div class="f"><label for="p-title">${t("pl_what")}</label><input id="p-title" maxlength="80" placeholder="${esc(t("pl_what_ph"))}" value="${esc(p?p.title:"")}"></div>
+<div class="f"><label for="p-title">${t("pl_what")}</label><input id="p-title" maxlength="80" placeholder="${esc(t("pl_what_ph"))}" value="${esc(p?p.title:(seed?seed.title:""))}"></div>
+<div class="f"><span class="lbl">${t("pl_prio")}</span><div class="prios" id="p-prios">${["high","mid","low"].map(k=>`<button type="button" class="prio p-${k} ${pd.prio===k?"on":""}" data-a="pprio" data-v="${k}"><i class="dot"></i>${t("pr_"+k)}</button>`).join("")}</div><span class="hint">${t("pl_prio_hint")}</span></div>
 <div class="f"><span class="lbl">${t("e_type")}</span><div class="tchips" id="p-types" style="margin-bottom:0">${TYPES.map(ty=>`<button type="button" class="chip ${pd.type===ty?"on":""}" data-a="ptype" data-v="${ty}">${ico(ty)}${t("ty_"+ty)}</button>`).join("")}</div></div>
-<div class="f"><span class="lbl">${t("pl_prio")}</span><div class="prios" id="p-prios">${["high","mid","low"].map(k=>`<button type="button" class="prio p-${k} ${pd.prio===k?"on":""}" data-a="pprio" data-v="${k}"><i class="dot"></i>${t("pr_"+k)}</button>`).join("")}</div></div>
-<div class="f"><span class="lbl">${t("pos_t")}</span>${posHtml()}</div>
+<div class="f" id="p-posf" ${posTypeOk(pd.type)?"":"hidden"}><span class="lbl">${t("pos_t")}</span>${posHtml()}</div>
 <div class="row2"><div class="f"><label for="p-km">${t("pl_due_km")}</label><input id="p-km" inputmode="numeric" placeholder="${carKm(car)||""}" value="${p&&p.dueKm!=null?p.dueKm:""}"></div><div class="f"><label for="p-day">${t("pl_due_day")}</label><input id="p-day" type="date" value="${p&&p.dueDay?p.dueDay:""}"></div></div>
 <div class="f"><label for="p-est">${t("pl_est")}</label><input id="p-est" inputmode="decimal" placeholder="0" value="${p&&p.estPrice!=null?p.estPrice:""}"></div>
 <div class="f"><label for="p-notes">${t("e_notes")}</label><textarea id="p-notes" maxlength="1000" placeholder="${esc(t("e_notes_ph"))}">${esc(p?p.notes:"")}</textarea></div>
@@ -869,9 +892,11 @@ const A={
   newplan:()=>{if(!curCar()){carSheet(null);return}closeSheet();planSheet(null)},
   editplan:el=>{const p=(S.plans||[]).find(x=>x.id===+el.dataset.id);if(p){closeSheet();planSheet(p)}},
   plandone:el=>{const p=(S.plans||[]).find(x=>x.id===+el.dataset.id);if(p){closeSheet();entrySheet(null,null,p)}},
-  ptype:el=>{pd.type=el.dataset.v;$$("#p-types .chip").forEach(b=>b.classList.toggle("on",b===el))},
+  ptype:el=>{pd.type=el.dataset.v;$$("#p-types .chip").forEach(b=>b.classList.toggle("on",b===el));$("#p-posf").hidden=!posTypeOk(pd.type)},
+  toplan:()=>{const v=$("#e-title").value.trim(),ty=ed.type,car=$("#e-car")?+$("#e-car").value:ed.car,pos=posTypeOk(ty)?posStr():"";closeSheet();planSheet(null,{type:ty,title:v===t("dt_"+ty)?"":v,pos,car})},
+  toentry:()=>{const v=$("#p-title").value.trim(),ty=pd.type;const sd={type:ty,title:v||t("dt_"+ty),pos:posTypeOk(ty)?posStr():"",notes:"",estPrice:null,seed:1,car:$("#p-car")?+$("#p-car").value:pd.car};closeSheet();entrySheet(null,null,sd)},
   pprio:el=>{pd.prio=el.dataset.v;$$("#p-prios .prio").forEach(b=>b.classList.toggle("on",b===el))},
-  sugg:el=>{const x=SUGG[+el.dataset.i];$("#p-title").value=t("sg_"+x[0]);pd.type=x[1];$$("#p-types .chip").forEach(b=>b.classList.toggle("on",b.dataset.v===x[1]));PS=x[2]?x[2].split(","):[];posRefresh()},
+  sugg:el=>{const x=SUGG[+el.dataset.i];$("#p-title").value=t("sg_"+x[0]);pd.type=x[1];$$("#p-types .chip").forEach(b=>b.classList.toggle("on",b.dataset.v===x[1]));PS=x[2]?x[2].split(","):[];$("#p-posf").hidden=!posTypeOk(pd.type);posRefresh()},
   delplan:el=>{el.outerHTML=`<div class="warn over" style="margin-top:0">${t("pl_delq")}</div><div style="height:10px"></div><button type="button" class="btn danger" data-a="delplan2">${t("c_delyes")}</button>`},
   delplan2:async()=>{const r=await act("delplan",{id:pd.id});if(!r.ok){$("#s-err").textContent=errMsg(r);return}closeSheet();render();toast(t("deleted"))},
   pickph:()=>$("#e-files").click(),
@@ -926,7 +951,7 @@ const F={
     if(!title){err.textContent=t("e_required_p");return}
     if((km&&!/^\d{1,7}$/.test(km))||(est&&!/^\d{1,7}(\.\d{1,2})?$/.test(est))||(day&&!/^\d{4}-\d{2}-\d{2}$/.test(day))){err.textContent=t("e_bad_input");return}
     const car=$("#p-car")?+$("#p-car").value:pd.car;
-    const data={type:pd.type,title,prio:pd.prio,pos:posStr(),dueKm:km,dueDay:day,estPrice:est,notes:$("#p-notes").value.trim()};
+    const data={type:pd.type,title,prio:pd.prio,pos:posTypeOk(pd.type)?posStr():"",dueKm:km,dueDay:day,estPrice:est,notes:$("#p-notes").value.trim()};
     busy=true;const btn=$("#p-save"),editing=pd.id;setBusy(btn,true,t("e_saving"));
     const r=editing?await act("editplan",Object.assign({id:editing},data)):await act("addplan",Object.assign({car},data));
     busy=false;if(!r.ok){setBusy(btn,false);err.textContent=errMsg(r);return}
