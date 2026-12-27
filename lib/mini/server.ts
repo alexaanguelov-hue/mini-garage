@@ -22,7 +22,8 @@ const MAX_PHOTO_B64 = 500000; // най-много ~370 КБ на снимка (
 
 const GENS = ["classic", "r50_53", "r52", "r55", "r56", "r57", "r58", "r59", "r60", "r61", "f54", "f55", "f56", "f57", "f60", "f66", "other"];
 const VARIANTS = ["one", "one_d", "cooper", "cooper_d", "cooper_s", "cooper_sd", "jcw", "se", "other"];
-const TYPES = ["oil", "part", "service", "tires", "repair", "mod", "inspect", "other"];
+const TYPES = ["oil", "engine", "part", "service", "tires", "repair", "mod", "inspect", "other"];
+const NOPOS = ["oil", "inspect", "engine"]; // за тези видове няма предно/задно колело
 const PRIOS = ["high", "mid", "low"]; // спешно, важно, когато може
 const POS = ["fl", "fr", "rl", "rr"]; // колело/ъгъл: предно ляво, предно дясно, задно ляво, задно дясно
 
@@ -412,8 +413,9 @@ function carFields(b) {
 }
 
 function entryFields(b) {
+  const type = oneOf(b.type, TYPES);
   return {
-    type: oneOf(b.type, TYPES),
+    type,
     title: str(b.title, 1, 80),
     day: dayStr(b.day),
     km: optInt(b.km, 0, 2000000, null),
@@ -421,7 +423,7 @@ function entryFields(b) {
     notes: blank(b.notes) ? "" : str(b.notes, 0, 1000),
     oil: blank(b.oil) ? "" : str(b.oil, 0, 30),
     litres: optNum(b.litres, 0.1, 30),
-    pos: posField(b.pos),
+    pos: NOPOS.indexOf(type) >= 0 ? "" : posField(b.pos),
   };
 }
 
@@ -438,15 +440,16 @@ function planDay(v) {
 
 function planFields(b) {
   if (!b || typeof b !== "object") throw bad();
+  const type = oneOf(b.type, TYPES);
   return {
-    type: oneOf(b.type, TYPES),
+    type,
     title: str(b.title, 1, 80),
     prio: oneOf(b.prio, PRIOS),
     due_km: optInt(b.dueKm, 0, 2000000, null),
     due_day: blank(b.dueDay) ? null : planDay(b.dueDay),
     est_price: optNum(b.estPrice, 0, 1000000),
     notes: blank(b.notes) ? "" : str(b.notes, 0, 1000),
-    pos: posField(b.pos),
+    pos: NOPOS.indexOf(type) >= 0 ? "" : posField(b.pos),
   };
 }
 
