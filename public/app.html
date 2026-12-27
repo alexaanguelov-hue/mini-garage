@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="bg" data-theme="light">
+<html lang="bg" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Garage Log — дневник за Mini</title>
 <meta name="description" content="Дневник за твоето Mini: масла, части, ремонти, предстоящи ремонти, километри, разходи и снимки. Профил за всеки, достъпен от всяко устройство.">
-<meta name="theme-color" content="#f5f6f8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%232563ff'/%3E%3Ccircle cx='20' cy='21' r='10' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M20 21l5.5-6' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='21' r='2.2' fill='white'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 0h33v33l-7 7H0V7z' fill='%23d4ff1f'/%3E%3Ccircle cx='20' cy='21' r='10' fill='none' stroke='%2307080a' stroke-width='3'/%3E%3Cpath d='M20 21l5.5-6' stroke='%2307080a' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='21' r='2.4' fill='%2307080a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap">
 <style>
-:root{--bg:#f5f6f8;--bg2:#ffffff;--card:#ffffff;--card2:#f1f3f6;--line:rgba(15,23,42,.09);--fg:#0f1419;--mute:#667085;--accent:#2563ff;--accent2:#1b4fe0;--accfg:#fff;--soft:rgba(37,99,255,.1);--ok:#16a36a;--warn:#d97706;--bad:#e11d48;--track:rgba(15,23,42,.08);--shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -14px rgba(16,24,40,.16);--glass:rgba(245,246,248,.86);--p-high:var(--bad);--p-mid:var(--warn);--p-low:var(--ok);
---fd:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fb:var(--fd);color-scheme:light}
-html[data-theme=dark]{--bg:#0b0d12;--bg2:#12151c;--card:#14171f;--card2:#1b1f29;--line:rgba(255,255,255,.08);--fg:#f2f4f8;--mute:#8f98a8;--accent:#4d7cff;--accent2:#3a66e8;--soft:rgba(77,124,255,.16);--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--track:rgba(255,255,255,.09);--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 32px -16px rgba(0,0,0,.7);--glass:rgba(11,13,18,.82);color-scheme:dark}
+:root{--bg:#ecece7;--bg2:#ffffff;--card:#ffffff;--card2:#f0f0ea;--line:rgba(10,10,10,.11);--fg:#0a0a0a;--mute:#5d6470;--accent:#0a0a0a;--accent2:#222;--accfg:#d4ff1f;--volt:#d4ff1f;--soft:rgba(10,10,10,.07);--ok:#0a9c6a;--warn:#c77700;--bad:#e0112b;--track:rgba(10,10,10,.1);--shadow:0 1px 2px rgba(10,10,10,.05),0 16px 34px -18px rgba(10,10,10,.28);--glass:rgba(236,236,231,.88);--p-high:var(--bad);--p-mid:var(--warn);--p-low:#0284c7;
+--fd:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fb:var(--fd);--fx:"Oswald","Arial Narrow","Roboto Condensed",Impact,system-ui,sans-serif;color-scheme:light}
+html[data-theme=dark]{--bg:#07080a;--bg2:#0e1013;--card:#101216;--card2:#171a20;--line:rgba(255,255,255,.1);--fg:#f4f5f2;--mute:#8d93a0;--accent:#d4ff1f;--accent2:#b8e60a;--accfg:#07080a;--soft:rgba(212,255,31,.12);--ok:#2ee6a6;--warn:#ffb020;--bad:#ff3b4e;--track:rgba(255,255,255,.1);--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 44px -22px rgba(0,0,0,.95);--glass:rgba(7,8,10,.84);--p-low:#38bdf8;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--fb);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"cv11" 1}
@@ -287,6 +287,162 @@ svg{display:block}
 .prio.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 20%,transparent),0 8px 20px -8px color-mix(in srgb,var(--c) 80%,transparent)}
 .prio.p-high.on{background:color-mix(in srgb,var(--c) 16%,var(--card))}
 @media (prefers-reduced-motion:reduce){.alert,.plan.p-high{animation:none}}
+
+/* ====== v4: брутален вид — карбон и електрическо лайм ====== */
+body{background-image:radial-gradient(820px 460px at 88% -140px,rgba(212,255,31,.2),transparent 70%),repeating-linear-gradient(135deg,rgba(10,10,10,.028) 0 2px,transparent 2px 6px);background-attachment:fixed}
+html[data-theme=dark] body{background-image:radial-gradient(820px 460px at 88% -140px,rgba(212,255,31,.11),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.022) 0 2px,transparent 2px 6px)}
+.hero h1,.sheet h2,.sec h2,.cname h2,.about h2,.intro h2,.about2 h3,.empty h3,.how b,.kpi b,.sumt b,.gread b,.odo b,.brand,.donehd,.tolog,.gtag,.gen b,.eyb,.btn,.chip,.q,.tab span{font-family:var(--fx)}
+.btn{font-weight:600;font-size:17px;text-transform:uppercase;letter-spacing:.09em;border-radius:0;padding:15px 20px;background:var(--accent);color:var(--accfg);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.btn.sm{padding:11px 16px;font-size:15px;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.btn.ghost{background:var(--card2);color:var(--fg)}
+.btn.dark{background:var(--fg);color:var(--bg)}
+.btn.danger{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);box-shadow:none}
+.btn.ok{background:var(--ok);color:#07080a}
+.chip{border-radius:7px;text-transform:uppercase;letter-spacing:.07em;font-size:13px;font-weight:600;padding:8px 13px}
+.chip.on{background:var(--accent);color:var(--accfg)}
+.seg,.view2{border-radius:10px;background:var(--card2)}
+.seg button,.view2 button{border-radius:8px;text-transform:uppercase;letter-spacing:.07em;font-family:var(--fx);font-size:15px}
+.seg button.on,.view2 button.on{background:var(--accent);color:var(--accfg);box-shadow:none}
+.badge{border-radius:5px;background:var(--volt);color:#07080a}
+.f input,.f select,.f textarea{border-radius:10px;border:1.5px solid var(--line)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--accent)}
+.steps i{height:5px;border-radius:2px}
+.card{border-radius:14px}
+.brand{font-size:21px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-style:italic}
+.brand .r{color:#07080a;background:var(--volt);padding:0 7px;margin-left:5px;display:inline-block;transform:skewX(-10deg)}
+.brand small{font:500 10.5px var(--fd);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mute)}
+.top{border-bottom:1px solid var(--line)}
+.iconbtn,.carpill{border-radius:9px}
+.sec{margin:30px 2px 12px}
+.sec h2{font-size:21px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:10px;font-weight:700}
+.sec h2::before{content:"";width:9px;height:18px;background:var(--volt);transform:skewX(-14deg);flex:none}
+.sec button{font:600 13px var(--fx);text-transform:uppercase;letter-spacing:.1em}
+.hello{font:500 12.5px var(--fd);letter-spacing:.14em;text-transform:uppercase}
+.hello b{font-weight:700}
+.tabs{border-top:1px solid var(--line)}
+.tab{font-size:10.5px}
+.tab span{text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:12px}
+.tab.on::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.fab{border-radius:0;width:58px;height:58px;background:var(--accent);color:var(--accfg);box-shadow:none;transform:translateY(-10px);clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px)}
+.fab:active{transform:translateY(-10px) scale(.94)}
+/* герой: снимка на колата */
+.car{padding:0;overflow:hidden;position:relative;border-top:3px solid var(--volt)}
+.chero{position:relative}
+.cph{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#1c2028,#08090c)}
+.cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.cph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,color-mix(in srgb,var(--card) 55%,transparent) 68%,var(--card) 100%)}
+.noimg::before{content:attr(data-g);position:absolute;inset:0;display:grid;place-items:center;font:700 clamp(56px,22vw,118px)/1 var(--fx);font-style:italic;letter-spacing:.02em;color:transparent;-webkit-text-stroke:2px rgba(212,255,31,.7)}
+.gtag{position:absolute;top:14px;left:14px;z-index:2;background:var(--volt);color:#07080a;font:700 15px/1 var(--fx);letter-spacing:.09em;padding:7px 14px 7px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.pcr{position:absolute;top:14px;right:12px;z-index:2;font:500 10px/1 var(--fd);color:rgba(255,255,255,.86);background:rgba(0,0,0,.5);padding:5px 8px;border-radius:5px;text-decoration:none;backdrop-filter:blur(4px);max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cinfo{position:absolute;left:18px;right:18px;bottom:6px;z-index:2}
+.cname h2{font-size:clamp(28px,8.2vw,38px);font-weight:700;letter-spacing:.015em;text-transform:uppercase;line-height:1}
+.cname div{margin-top:5px;font-size:14px;color:var(--mute);font-weight:500}
+.cbody{padding:6px 20px 20px}
+.odo{margin:10px 0 2px}
+.odo b{font-size:66px;font-weight:700;font-style:italic;letter-spacing:.01em;color:var(--fg);line-height:1}
+html[data-theme=dark] .odo b{color:var(--volt);text-shadow:0 0 30px rgba(212,255,31,.3)}
+.odo span{font:600 17px var(--fx);letter-spacing:.22em;text-transform:uppercase}
+.oil{border-radius:10px;border-left:4px solid var(--ok);background:var(--card2)}
+.oil.st-soon{border-left-color:var(--warn)}.oil.st-over{border-left-color:var(--bad)}
+.pill{border-radius:5px;text-transform:uppercase;letter-spacing:.08em;font:600 11px/1 var(--fx);padding:6px 9px}
+.gread b{font-size:30px;font-weight:700}
+.prog{height:13px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--track) 0 6px,transparent 6px 9px)}
+.prog i{border-radius:0;background:repeating-linear-gradient(90deg,var(--ok) 0 6px,transparent 6px 9px)}
+.st-soon .prog i{background:repeating-linear-gradient(90deg,var(--warn) 0 6px,transparent 6px 9px)}
+.st-over .prog i{background:repeating-linear-gradient(90deg,var(--bad) 0 6px,transparent 6px 9px)}
+.q{border-radius:12px;text-transform:uppercase;letter-spacing:.09em;font-size:12.5px;font-weight:600}
+.q i{border-radius:9px}
+.q:hover i{background:var(--accent);color:var(--accfg)}
+.ent{border-radius:12px}.eic{border-radius:10px}
+.plan{border-radius:12px}
+.plan::before{width:5px}
+.sumt,.kpi{border-radius:12px}
+.sumt b{font-size:36px;font-weight:700}
+.kpi b{font-size:34px;font-weight:700}
+.kpi.big{background:var(--volt);color:#07080a;border-radius:12px}
+.kpi.big span{color:rgba(7,8,10,.7)}
+.kpi.big b{font-size:60px;font-style:italic}
+.bar div,.bar div i{border-radius:2px}
+.col div i{border-radius:3px}
+.alert{border-radius:12px}.alert .aic{border-radius:9px}
+.warn{border-radius:12px}
+.sheet{border-radius:18px 18px 0 0;border-top:3px solid var(--volt);background:var(--bg2)}
+.sheet h2{font-size:28px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+@media(min-width:700px){.sheet{border-radius:16px}}
+.x{border-radius:9px}
+.toast{border-radius:8px;font-weight:700}
+.avatar{border-radius:12px;background:var(--volt);color:#07080a;font-family:var(--fx)}
+.ph,.addph,.gal img{border-radius:10px}
+.prio,.pos .chip{border-radius:9px}
+/* избор на модел със снимки */
+.gens{grid-template-columns:1fr 1fr;gap:10px;max-height:min(430px,58vh)}
+.gen{position:relative;padding:0;overflow:hidden;border-radius:12px;border:2px solid transparent;background:var(--card2);display:flex;flex-direction:column;gap:0}
+.gph{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,#1c2028,#08090c)}
+.gph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.gph.noimg::before{font-size:34px;-webkit-text-stroke:1.5px rgba(212,255,31,.7)}
+.gen b{padding:9px 11px 0;font-size:20px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.gen small{padding:3px 11px 11px}
+.gen.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.gen.on::after{content:"";position:absolute;top:8px;right:8px;width:26px;height:26px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%)}
+html[data-theme=dark] .gen.on::after{background-color:var(--volt)}
+.mdl.thumb{position:relative;overflow:hidden;width:68px;min-width:68px;height:48px;padding:0;border-radius:8px;background:linear-gradient(135deg,#1c2028,#08090c)}
+.mdl.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mdl.thumb.noimg::before{font-size:15px;-webkit-text-stroke:0;color:var(--volt)}
+/* начален екран */
+.hero{padding-top:max(18px,env(safe-area-inset-top));background:none;overflow:hidden}
+.hero .brand{justify-content:flex-start}
+.eyb{margin-top:26px;font:600 12.5px var(--fx);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.eyb::before{content:"";display:inline-block;width:26px;height:3px;background:var(--volt);vertical-align:middle;margin-right:10px}
+.hero h1{font-size:clamp(44px,13.5vw,70px);line-height:.96;text-align:left;margin-top:12px;font-weight:700;text-transform:uppercase;letter-spacing:.005em}
+.hero h1 em{font-style:normal;color:#07080a;background:var(--volt);padding:0 .12em;display:inline-block;transform:skewX(-9deg)}
+.hero p{text-align:left;max-width:520px;margin:16px 0 0;font-size:16px}
+.strip{overflow:hidden;margin:22px 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.trk{display:flex;width:max-content;animation:marq 70s linear infinite}
+.trk .gph{flex:none;width:168px;height:108px;aspect-ratio:auto;margin-right:10px;border-radius:9px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.feat{justify-content:flex-start;margin:16px 0 4px}
+.feat span{border-radius:6px;text-transform:uppercase;letter-spacing:.08em;font:600 13px var(--fx);padding:9px 12px}
+.about{margin:30px 0 4px}
+.about h2,.intro h2{font-size:30px;text-transform:uppercase;letter-spacing:.03em}
+.about>p,.intro p,.about2 p{margin:8px 0 0}
+.how{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.how li{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;padding:12px;border-radius:12px;background:var(--card2);border:1px solid var(--line)}
+.card .how li{background:var(--bg2)}
+.how .n{display:grid;place-items:center;height:54px;background:var(--volt);color:#07080a;font:700 26px var(--fx);font-style:italic;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.how b{display:block;font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.how small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4;margin-top:2px}
+.intro{position:relative;margin-bottom:14px;padding:20px;border-top:3px solid var(--volt)}
+.intro .eyb{margin-top:0}
+.intro .ix{position:absolute;right:12px;top:12px;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--card2);color:var(--mute)}
+.intro .btn{margin-top:16px;width:auto}
+.about2 h3{font-size:24px;text-transform:uppercase;letter-spacing:.03em}
+.cred{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.cred summary{font:600 14px var(--fx);text-transform:uppercase;letter-spacing:.1em;cursor:pointer}
+.cred ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mute);display:grid;gap:3px}
+.cred b{color:var(--fg)}
+/* предстоящи: отметка „направено“ */
+.pchk{width:32px;height:32px;border-radius:9px}
+.plan.done{opacity:.78;animation:none;box-shadow:none;background:var(--card);border-color:var(--line)}
+.plan.done::before{background:var(--ok)}
+.plan.done .pt{text-decoration:line-through;text-decoration-thickness:2px;color:var(--mute)}
+.plan.done .pchk{background:var(--ok);border-color:var(--ok);color:#07080a}
+.plan.just .pchk{animation:tickpop .4s cubic-bezier(.3,1.7,.5,1)}
+@keyframes tickpop{0%{transform:scale(.3)}100%{transform:scale(1)}}
+.tolog{font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;padding:9px 11px;border-radius:8px;background:var(--card2);color:var(--fg);white-space:nowrap}
+.tolog:hover{background:var(--accent);color:var(--accfg)}
+.donehd{display:flex;justify-content:space-between;align-items:center;width:100%;margin:26px 2px 10px;padding:12px 14px;border-radius:10px;background:var(--card2);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.intro .eyb{padding-right:46px}
+.intro .how{gap:8px;margin-top:14px}
+.intro .how li{padding:8px 12px;grid-template-columns:46px 1fr}
+.intro .how .n{height:44px;font-size:22px}
+.intro p{font-size:15px}
+.pchk{color:color-mix(in srgb,var(--c) 42%,transparent)}
+.plan.done{grid-template-columns:auto 1fr}
+.plan.done .tolog{grid-column:2;justify-self:start;margin-top:-2px}
+.plan.done .pm span:last-child{white-space:nowrap}
+@media(max-width:380px){.odo b{font-size:52px}.hero h1{font-size:42px}.trk .gph{width:140px;height:92px}}
+@media(prefers-reduced-motion:reduce){.cph img,.trk{animation:none!important}}
 </style>
 </head>
 <body>
@@ -297,9 +453,20 @@ svg{display:block}
 const T={
 bg:{
 tag:"дневник за Mini",
+eyb:"Дневник за Mini · Garage Log",
+ab_h:"За какво е Garage Log?",
+ab_p:"Личен дневник за твоето Mini. Записваш всяко масло, част и ремонт — с дата, километри, цена и снимка — и винаги знаеш какво е правено, кога и колко е струвало. Планираш предстоящите ремонти по важност и следиш разходите.",
+ab1_t:"Записвай",ab1_s:"Масла, двигател, части, гуми и ремонти — с цена и снимка.",
+ab2_t:"Планирай",ab2_s:"Предстоящи ремонти по важност. Спешното светва в червено, а като го направиш — го отмяташ.",
+ab3_t:"Следи",ab3_s:"Километри, интервал на маслото и разходи в € — на едно място.",
+ab_who:"Всеки има свой профил и влиза от телефона, компютъра — където и да е.",
+ab_ok:"Разбрах",ab_menu:"За приложението",
+ph_h:"Снимки на моделите",ph_s:"Снимките са от Wikimedia Commons (свободни лицензи). Автор и лиценз:",
+pl_tick:"Отбележи като направено",pl_untick:"Върни като предстоящо",pl_ticked:"Отбелязано като направено ✓",pl_unticked:"Върнато в предстоящите",
+pl_done_h:"Направени",pl_tolog:"В дневника",pl_done_on:"направено на {0}",pl_all_done:"Всичко е направено. Браво!",
 nav_home:"Начало",nav_log:"Дневник",nav_stats:"Разходи",nav_me:"Профил",
 a_h1:"Историята на твоето <em>Mini</em>, на едно място.",
-a_sub:"Масла, части, ремонти, километри, разходи и снимки. Профил за теб — достъпен от телефона, компютъра, където и да си.",
+a_sub:"Записвай маслата, частите и ремонтите на колата си — с километри, цена и снимка. Планирай предстоящите и следи разходите. Профил за теб, достъпен от всяко устройство.",
 f1:"Интервал на маслото",f2:"Разходи в €",f3:"Снимки на ремонтите",
 a_new:"Нов профил",a_in:"Вход",a_name:"Как се казваш?",a_user:"Потребителско име",a_user_h:"3–30 знака: букви, цифри, точка, _ или -",
 a_pw:"Парола",a_pw_h:"Поне 8 знака. Няма възстановяване по имейл — запомни я.",show:"Покажи",hide:"Скрий",
@@ -345,9 +512,20 @@ retry:"Опитай пак"
 },
 en:{
 tag:"a logbook for Mini",
+eyb:"Logbook for Mini · Garage Log",
+ab_h:"What is Garage Log for?",
+ab_p:"A personal logbook for your Mini. Log every oil change, part and repair — with date, mileage, price and a photo — and always know what was done, when and what it cost. Plan upcoming repairs by priority and keep an eye on the costs.",
+ab1_t:"Log",ab1_s:"Oil, engine, parts, tyres and repairs — with price and photo.",
+ab2_t:"Plan",ab2_s:"Upcoming repairs by priority. Urgent ones glow red, and you tick them off when done.",
+ab3_t:"Track",ab3_s:"Mileage, oil interval and costs in € — all in one place.",
+ab_who:"Everyone has their own profile and signs in from a phone or a computer — anywhere.",
+ab_ok:"Got it",ab_menu:"About the app",
+ph_h:"Model photos",ph_s:"Photos are from Wikimedia Commons (free licences). Author and licence:",
+pl_tick:"Mark as done",pl_untick:"Move back to upcoming",pl_ticked:"Marked as done ✓",pl_unticked:"Moved back to upcoming",
+pl_done_h:"Done",pl_tolog:"To logbook",pl_done_on:"done on {0}",pl_all_done:"Everything is done. Nice!",
 nav_home:"Home",nav_log:"Log",nav_stats:"Costs",nav_me:"Profile",
 a_h1:"Your <em>Mini</em>'s story, in one place.",
-a_sub:"Oil, parts, repairs, mileage, costs and photos. A profile of your own — on your phone, your computer, anywhere.",
+a_sub:"Log your car's oil changes, parts and repairs — with mileage, price and photos. Plan what is coming and track the costs. A profile of your own, on any device.",
 f1:"Oil change reminders",f2:"Costs in €",f3:"Repair photos",
 a_new:"New profile",a_in:"Log in",a_name:"What's your name?",a_user:"Username",a_user_h:"3–30 characters: letters, digits, dot, _ or -",
 a_pw:"Password",a_pw_h:"At least 8 characters. There is no email recovery — remember it.",show:"Show",hide:"Hide",
@@ -410,7 +588,31 @@ const genShort=g=>GEN_SHORT[g]||String(g).toUpperCase();
 const varName=v=>{const x=VARS.find(a=>a[0]===v);return x&&x[1]?x[1]:t("other")};
 const carTitle=c=>genName(c.gen)+" "+varName(c.variant);
 const carShort=c=>c.nick||carTitle(c);
-const roundel=(c,sm)=>{const s=genShort(c.gen),f=(sm?.78:1)*(s.length>4?14.5:s.length>2?16:18);return `<span class="mdl${sm?" sm":""}" style="font-size:${f.toFixed(1)}px">${esc(s)}</span>`};
+/* снимки на моделите: Wikimedia Commons (свободни лицензи) — [път, автор, лиценз] */
+const CARS={classic:["7/7c/AUSTIN_MINI_Cooper_S_front.JPG","Tokumeigakarinoaoshima","CC0"],
+r50_53:["c/c0/BMW_MINI_COOPER_%28R50%29_front.JPG","Tokumeigakarinoaoshima","CC0"],
+r52:["0/03/2008_Mini_Cabrio_%28R52_MY05%29_Cooper_S_Chilli_convertible_%282010-07-10%29_02.jpg","OSX","Public domain"],
+r55:["b/bf/BMW_MINI_COOPER_S_CLUBMAN_%28R55%29_front.JPG","Tokumeigakarinoaoshima","CC0"],
+r56:["4/40/BMW_MINI_COOPER_S_%28R56%29_front.JPG","Tokumeigakarinoaoshima","CC0"],
+r57:["d/d6/BMW_MINI_COOPER_CONVERTIBLE_%28R57%29_front.JPG","Tokumeigakarinoaoshima","CC0"],
+r58:["6/60/BMW_MINI_COOPER_S_Coup%C3%A9_%28R58%29_front.JPG","Tokumeigakarinoaoshima","CC0"],
+r59:["4/43/BMW_MINI_COOPER_S_ROADSTER_%28R59%29_front.jpg","Tokumeigakarinoaoshima","CC0"],
+r60:["4/46/BMW_MINI_COOPER_S_CROSSOVER_%28R60%29_front.JPG","Tokumeigakarinoaoshima","CC0"],
+r61:["b/bc/BMW_MINI_COOPER_S_PACEMAN_%28R61%29_front.JPG","Tokumeigakarinoaoshima","CC0"],
+f54:["f/f3/BMW_MINI_CLUBMAN_JOHN_COOPER_WORKS_%28F54%29_front.jpg","Tokumeigakarinoaoshima","CC BY-SA 4.0"],
+f55:["b/b0/BMW_MINI_5door_COOPER_%28F55%29_front.jpg","Tokumeigakarinoaoshima","CC BY-SA 4.0"],
+f56:["2/20/BMW_MINI_COOPER_S_3DOOR_%28F56%29_front.jpg","Tokumeigakarinoaoshima","CC BY-SA 4.0"],
+f57:["9/91/BMW_MINI_COOPER_S_CONVERTIBLE_%28F57%29_front.jpg","Tokumeigakarinoaoshima","CC BY-SA 4.0"],
+f60:["b/bc/2018_Mini_Countryman_Cooper_S_2.0_Front.jpg","Vauxford","CC BY-SA 4.0"],
+f66:["f/f4/BMW_MINI_COOPER_3DOOR_S_%283BA-22GD20%29_front.jpg","Tokumeigakarinoaoshima","CC0"]};
+const carImg=(g,w)=>{const c=CARS[g];if(!c)return"";const f=c[0].split("/");return`https://upload.wikimedia.org/wikipedia/commons/thumb/${f[0]}/${f[1]}/${f[2]}/${w}px-${f[2]}`};
+const carPage=g=>"https://commons.wikimedia.org/wiki/File:"+CARS[g][0].split("/")[2];
+const carCred=g=>CARS[g]?`<a class="pcr" href="${carPage(g)}" target="_blank" rel="noopener noreferrer">© ${esc(CARS[g][1])} · ${esc(CARS[g][2])}</a>`:"";
+const gphoto=(g,w,lz)=>CARS[g]?`<img src="${carImg(g,w)}" alt="" decoding="async"${lz?' loading="lazy"':""}>`:"";
+const roundel=(c,sm)=>{const s=genShort(c.gen);if(sm)return `<span class="mdl sm thumb${CARS[c.gen]?"":" noimg"}" data-g="${esc(s)}">${gphoto(c.gen,330,1)}</span>`;const f=s.length>4?14.5:s.length>2?16:18;return `<span class="mdl" style="font-size:${f}px">${esc(s)}</span>`};
+const heroPh=c=>`<div class="cph${CARS[c.gen]?"":" noimg"}" data-g="${esc(genShort(c.gen))}">${gphoto(c.gen,960,0)}</div><span class="gtag">${esc(genShort(c.gen))}</span>${carCred(c.gen)}`;
+addEventListener("error",e=>{const i=e.target;if(i&&i.tagName==="IMG"&&i.closest&&i.closest(".cph,.gph,.thumb,.trk")){const p=i.parentNode;if(p){p.classList.add("noimg");const cr=p.parentNode&&p.parentNode.querySelector&&p.parentNode.querySelector(".pcr");if(cr&&p.classList.contains("cph"))cr.remove()}i.remove()}},true);
+const how=()=>[1,2,3].map(n=>`<li><span class="n">0${n}</span><div><b>${t("ab"+n+"_t")}</b><small>${t("ab"+n+"_s")}</small></div></li>`).join("");
 const IC={
 oil:'<path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/><path d="M9.5 14a2.6 2.6 0 0 0 2.5 2.4"/>',
 engine:'<path d="M10 4.5h4M12 4.5V8"/><path d="M6.5 8h9.5l2 2.5H21V16h-3l-2 2.5H8.5L6.5 16H4v-3.5h2.5z"/><path d="M10 12.2h4"/>',
@@ -436,7 +638,7 @@ alert:'<path d="M12 4 3 19.5h18z"/><path d="M12 10v4.5M12 17.2v.1"/>',
 check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>'
 };
 const ico=(n,c)=>`<svg class="ico ${c||""}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||""}</svg>`;
-const emblem=()=>`<svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--accent)"/><circle cx="20" cy="21" r="10" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M20 21l5.5-6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="21" r="2.2" fill="#fff"/></svg>`;
+const emblem=()=>`<svg class="emblem" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 0h33v33l-7 7H0V7z" fill="#d4ff1f"/><circle cx="20" cy="21" r="10" fill="none" stroke="#07080a" stroke-width="3"/><path d="M20 21l5.5-6" stroke="#07080a" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="21" r="2.4" fill="#07080a"/></svg>`;
 const bigMark=(d)=>`<div class="bigmark" style="--d:${Math.min(d,84)}px" aria-hidden="true">${emblem()}</div>`;
 
 /* ---------- форматиране ---------- */
@@ -512,7 +714,7 @@ function closeSheet(){$("#layer").innerHTML="";document.body.style.overflow="";e
 const sheetOpen=()=>!!$("#layer .sheet");
 function setBusy(btn,on,label){if(!btn)return;btn.disabled=on;if(on){if(label!=null){btn.dataset.l=btn.dataset.l||btn.textContent;btn.textContent=label}}else if(btn.dataset.l){btn.textContent=btn.dataset.l}}
 function theme(){return document.documentElement.dataset.theme}
-function applyTheme(v,keep){document.documentElement.dataset.theme=v;if(!keep)LS.set("mini_theme",v);const m=$('meta[name="theme-color"]');if(m)m.content=v==="dark"?"#0b0d12":"#f5f6f8"}
+function applyTheme(v,keep){document.documentElement.dataset.theme=v;if(!keep)LS.set("mini_theme",v);const m=$('meta[name="theme-color"]');if(m)m.content=v==="dark"?"#07080a":"#ecece7"}
 function applyLang(v){lang=v;LS.set("mini_lang",v);document.documentElement.lang=v}
 
 /* ================= екрани ================= */
@@ -562,15 +764,16 @@ function authView(){
 <div style="display:flex;justify-content:space-between;margin-top:6px"><button type="button" class="link" data-a="regback">${t("a_back")}</button><button type="button" class="link" data-a="regskip">${t("a_skip")}</button></div></form>`;
   }
   return `<div class="hero"><div class="wrap"><div class="brand">${emblem()}<div>Garage<span class="r">Log</span><small>${t("tag")}</small></div></div>
-<h1>${t("a_h1")}</h1><p>${t("a_sub")}</p><div class="feat"><span>${t("f1")}</span><span>${t("f2")}</span><span>${t("f3")}</span><span>${t("f4")}</span></div></div></div>
+<div class="eyb">${t("eyb")}</div><h1>${t("a_h1")}</h1><p>${t("a_sub")}</p></div><div class="strip" aria-hidden="true"><div class="trk">${["classic","r50_53","r56","r59","r60","f54","f56","f66","classic","r50_53","r56","r59","r60","f54","f56","f66"].map(g=>`<span class="gph${CARS[g]?"":" noimg"}" data-g="${esc(genShort(g))}">${gphoto(g,330,1)}</span>`).join("")}</div></div><div class="wrap"><div class="feat"><span>${t("f1")}</span><span>${t("f2")}</span><span>${t("f3")}</span><span>${t("f4")}</span></div></div></div>
 <div class="wrap authcard"><div class="seg" role="tablist"><button class="${reg?"":"on"}" data-a="authmode" data-v="in">${t("a_in")}</button><button class="${reg?"on":""}" data-a="authmode" data-v="reg">${t("a_new")}</button></div>${form}
+<section class="about"><h2>${t("ab_h")}</h2><p class="mute">${t("ab_p")}</p><ol class="how">${how()}</ol><p class="mute" style="margin-top:12px;font-size:14px">${t("ab_who")}</p></section>
 <div style="display:flex;justify-content:center;gap:10px;margin-top:22px"><button class="chip ${lang==="bg"?"on":""}" data-a="lang" data-v="bg">BG</button><button class="chip ${lang==="en"?"on":""}" data-a="lang" data-v="en">EN</button></div></div>`;
 }
 
 /* ----- форма за кола (ползва се при регистрация и в профила) ----- */
 function carForm(c,full){
   const y0=new Date().getFullYear()+1;let yrs="";for(let y=y0;y>=1959;y--)yrs+=`<option value="${y}" ${String(c.year)===String(y)?"selected":""}>${y}</option>`;
-  return `<div class="lbl" style="margin-bottom:8px">${t("c_model")}</div><div class="gens" id="gens">${GENS.map(g=>`<button type="button" class="gen ${c.gen===g?"on":""}" data-a="pgen" data-v="${g}"><b>${esc(genName(g))}</b><small>${esc(t("gs_"+g))}</small></button>`).join("")}</div>
+  return `<div class="lbl" style="margin-bottom:8px">${t("c_model")}</div><div class="gens" id="gens">${GENS.map(g=>`<button type="button" class="gen ${c.gen===g?"on":""}" data-a="pgen" data-v="${g}" aria-pressed="${c.gen===g}"><span class="gph${CARS[g]?"":" noimg"}" data-g="${esc(genShort(g))}">${gphoto(g,330,1)}</span><b>${esc(genName(g))}</b><small>${esc(t("gs_"+g))}</small></button>`).join("")}</div>
 <div class="lbl" style="margin-bottom:8px">${t("c_variant")}</div><div class="vars" id="vars">${VARS.map(v=>`<button type="button" class="chip ${c.variant===v[0]?"on":""}" data-a="pvar" data-v="${v[0]}">${esc(varName(v[0]))}</button>`).join("")}</div>
 <div class="row2"><div class="f"><label for="c-year">${t("c_year")}</label><select id="c-year"><option value="">—</option>${yrs}</select></div><div class="f"><label for="c-km">${t("c_km")}</label><input id="c-km" inputmode="numeric" placeholder="0" value="${esc(c.km)}"></div></div>
 <div class="f"><label for="c-nick">${t("c_nick")}</label><input id="c-nick" maxlength="30" value="${esc(c.nick)}"></div>
@@ -621,7 +824,9 @@ function posInner(){
 const posHtml=()=>`<div class="pos" id="posbox">${posInner()}</div>`;
 function posRefresh(){const b=$("#posbox");if(b)b.innerHTML=posInner()}
 
-const plansOf=c=>{const o={high:0,mid:1,low:2};return(S.plans||[]).filter(p=>p.car===c.id).map(p=>({p,d:planDue(p,c)})).sort((a,b)=>o[a.p.prio]-o[b.p.prio]||(b.d.late-a.d.late)||((a.p.dueKm!=null||a.p.dueDay?0:1)-(b.p.dueKm!=null||b.p.dueDay?0:1))||a.p.id-b.p.id).map(x=>x.p)};
+const plansOf=c=>{const o={high:0,mid:1,low:2};return(S.plans||[]).filter(p=>p.car===c.id&&!p.done).map(p=>({p,d:planDue(p,c)})).sort((a,b)=>o[a.p.prio]-o[b.p.prio]||(b.d.late-a.d.late)||((a.p.dueKm!=null||a.p.dueDay?0:1)-(b.p.dueKm!=null||b.p.dueDay?0:1))||a.p.id-b.p.id).map(x=>x.p)};
+const doneOf=c=>(S.plans||[]).filter(p=>p.car===c.id&&p.done).sort((a,b)=>String(b.done).localeCompare(String(a.done))||b.id-a.id);
+let showDone=false,justTick=0;
 const urgentOf=c=>plansOf(c).filter(p=>p.prio==="high"||planDue(p,c).late);
 function planDue(p,c){
   const out=[];let late=0;
@@ -631,16 +836,18 @@ function planDue(p,c){
 }
 function planRow(p,c){
   const d=planDue(p,c),pl=posLabel(p.pos);
-  return `<div class="plan p-${p.prio}"><button class="pchk" data-a="plandone" data-id="${p.id}" aria-label="${t("pl_done")}">${ico("check")}</button><button class="pmain" data-a="editplan" data-id="${p.id}"><span class="pt">${esc(p.title)}</span><span class="pm">${pl?`<span class="tag">${esc(pl)}</span>`:""}${d.html}</span></button><span class="pp">${p.estPrice!=null?fmtMoney(p.estPrice):""}</span></div>`;
+  const dn=!!p.done,jt=justTick===p.id?" just":"";
+  return `<div class="plan${dn?" done":""} p-${p.prio}${jt}"><button class="pchk" role="checkbox" aria-checked="${dn}" data-a="plantick" data-id="${p.id}" aria-label="${t(dn?"pl_untick":"pl_tick")}">${ico("check")}</button><button class="pmain" data-a="editplan" data-id="${p.id}"><span class="pt">${esc(p.title)}</span><span class="pm">${pl?`<span class="tag">${esc(pl)}</span>`:""}${dn?`<span>${t("pl_done_on",fmtDay(p.done))}</span>`:d.html}</span></button>${dn?`<button class="tolog" data-a="plandone" data-id="${p.id}">${t("pl_tolog")}</button>`:`<span class="pp">${p.estPrice!=null?fmtMoney(p.estPrice):""}</span>`}</div>`;
 }
 function viewToggle(on,c){
   const n=plansOf(c).length;
   return `<div class="view2"><button class="${on==="log"?"on":""}" data-a="go" data-v="log">${t("v_hist")}</button><button class="${on==="plans"?"on":""}" data-a="go" data-v="plans">${t("v_plans")}${n?`<span class="badge">${n}</span>`:""}</button></div>`;
 }
 function plansView(){
-  const c=curCar(),ps=plansOf(c),cnt=k=>ps.filter(p=>p.prio===k).length,est=ps.reduce((a,p)=>a+(p.estPrice||0),0);
-  const body=ps.length?["high","mid","low"].filter(cnt).map(k=>`<div class="plh p-${k}"><i class="dot"></i>${t("pr_"+k)} <em>${cnt(k)}</em></div><div class="list">${ps.filter(p=>p.prio===k).map(p=>planRow(p,c)).join("")}</div>`).join(""):`<div class="card empty" style="margin-top:14px"><h3>${t("pl_empty_t")}</h3><p>${t("pl_empty_s")}</p></div>`;
-  return viewToggle("plans",c)+`<div class="sum">${["high","mid","low"].map(k=>`<div class="sumt p-${k}"><b>${cnt(k)}</b><span><i class="dot"></i>${t("pl_cnt_"+k)}</span></div>`).join("")}</div>${est>0?`<div class="estl"><span>${t("pl_total")}</span><b>${fmtMoney(Math.round(est*100)/100)}</b></div>`:""}${body}<div style="height:18px"></div><button class="btn" data-a="newplan">+ ${t("pl_add")}</button>`;
+  const c=curCar(),ps=plansOf(c),dn=doneOf(c),cnt=k=>ps.filter(p=>p.prio===k).length,est=ps.reduce((a,p)=>a+(p.estPrice||0),0);
+  const body=ps.length?["high","mid","low"].filter(cnt).map(k=>`<div class="plh p-${k}"><i class="dot"></i>${t("pr_"+k)} <em>${cnt(k)}</em></div><div class="list">${ps.filter(p=>p.prio===k).map(p=>planRow(p,c)).join("")}</div>`).join(""):(dn.length?`<div class="card empty" style="margin-top:14px;padding:22px"><p style="margin:0">${t("pl_all_done")}</p></div>`:`<div class="card empty" style="margin-top:14px"><h3>${t("pl_empty_t")}</h3><p>${t("pl_empty_s")}</p></div>`);
+  const dbox=dn.length?`<button class="donehd" data-a="toggledone" aria-expanded="${showDone}"><span>${t("pl_done_h")} · ${dn.length}</span><span>${showDone?"−":"+"}</span></button>${showDone?`<div class="list">${dn.map(p=>planRow(p,c)).join("")}</div>`:""}`:"";
+  return viewToggle("plans",c)+`<div class="sum">${["high","mid","low"].map(k=>`<div class="sumt p-${k}"><b>${cnt(k)}</b><span><i class="dot"></i>${t("pl_cnt_"+k)}</span></div>`).join("")}</div>${est>0?`<div class="estl"><span>${t("pl_total")}</span><b>${fmtMoney(Math.round(est*100)/100)}</b></div>`:""}${body}${dbox}<div style="height:18px"></div><button class="btn" data-a="newplan">+ ${t("pl_add")}</button>`;
 }
 
 function homeView(){
@@ -649,12 +856,13 @@ function homeView(){
   const warn=info&&info.state!=="ok"?`<div class="warn ${info.state==="over"?"over":""}">${ico("oil")}<span>${info.state==="over"?t("w_over"):t("w_soon")}</span></div>`:"";
   const last=info?`<div class="lastoil">${t("oil_last",fmtDay(info.last.day),info.last.km!=null?" · "+fmtInt(info.last.km)+" "+t("km"):"")}</div>`:"";
   const w=info?Math.max(3,Math.min(100,Math.round(info.pct*100))):0;
-  return `<div class="hello">${t("hello",esc(S.me.name))}</div>
+  const intro=LS.get("mini_intro","")!=="0"?`<section class="card intro"><button class="ix" data-a="introx" aria-label="${t("close")}">${ico("x")}</button><div class="eyb">${t("eyb")}</div><h2>${t("ab_h")}</h2><p>${t("ab_p")}</p><ol class="how">${how()}</ol><button class="btn sm" data-a="introx">${t("ab_ok")}</button></section>`:"";
+  return `<div class="hello">${t("hello",esc(S.me.name))}</div>${intro}
 <section class="card car">
-<div class="chead">${roundel(c)}<div class="cname"><h2>${esc(carTitle(c))}</h2><div>${[c.nick,c.year].filter(Boolean).map(esc).join(" · ")||"&nbsp;"}</div></div></div>
+<div class="chero">${heroPh(c)}<div class="cinfo"><div class="cname"><h2>${esc(carTitle(c))}</h2><div>${[c.nick,c.year].filter(Boolean).map(esc).join(" · ")||"&nbsp;"}</div></div></div></div><div class="cbody">
 <div class="odo" data-km="${km}" data-key="${c.id}" aria-label="${fmtInt(km)} km"><b>${fmtInt(km)}</b><span>${t("km")}</span></div>
 <div class="oil st-${st}"><div class="oilh"><span>${t("oil_h")}</span><em class="pill">${t("st_"+st)}</em></div>${oilRead(info)}<div class="prog"><i data-w="${w}"></i></div>${last}</div>
-<div class="crow"><button class="btn" data-a="newentry">${t("add_entry")}</button><button class="btn ghost" data-a="kmsheet">${t("upd_km")}</button></div></section>${alrt}${warn}
+<div class="crow"><button class="btn" data-a="newentry">${t("add_entry")}</button><button class="btn ghost" data-a="kmsheet">${t("upd_km")}</button></div></div></section>${alrt}${warn}
 <div class="sec"><h2>${t("h_plans")}</h2>${ps.length?`<button data-a="go" data-v="plans">${t("all")}</button>`:`<button data-a="newplan">+ ${t("pl_add")}</button>`}</div>
 ${ps.length?`<div class="list">${ps.slice(0,3).map(p=>planRow(p,c)).join("")}</div>`:`<div class="card empty" style="padding:22px"><p style="margin:0">${t("h_plans_none")}</p></div>`}
 <div class="sec"><h2>${t("quick")}</h2></div><div class="quick">${TYPES.slice(0,8).map(ty=>`<button class="q" data-a="newentry" data-v="${ty}"><i>${ico(ty)}</i>${t("ty_"+ty)}</button>`).join("")}</div>
@@ -718,6 +926,8 @@ function meView(){
 <button class="setrow" data-a="namesheet"><span>${t("p_name")}</span><span>›</span></button>
 <button class="setrow" data-a="pwsheet"><span>${t("p_pw")}</span><span>›</span></button>
 <button class="setrow" data-a="csv"><span>${t("p_csv")}</span><span>↓</span></button></div>
+<div class="sec"><h2>${t("ab_menu")}</h2></div><div class="card about2"><h3>${t("ab_h")}</h3><p class="mute">${t("ab_p")}</p><ol class="how">${how()}</ol>
+<details class="cred"><summary>${t("ph_h")}</summary><p class="mute">${t("ph_s")}</p><ul>${GENS.filter(g=>CARS[g]).map(g=>`<li><b>${esc(genName(g))}</b> — <a href="${carPage(g)}" target="_blank" rel="noopener noreferrer">${esc(CARS[g][1])}</a>, ${esc(CARS[g][2])}</li>`).join("")}</ul></details></div>
 <div style="display:grid;gap:10px;margin-top:20px"><button class="btn dark" data-a="logout">${t("p_logout")}</button>
 <button class="btn danger" data-a="delacc">${t("p_delacc")}</button><div class="mute" style="font-size:13px;text-align:center">${t("p_delacc_s")}</div></div>`;
 }
@@ -891,6 +1101,10 @@ const A={
   pospre:el=>{PS=el.dataset.v?el.dataset.v.split(","):[];posRefresh()},
   newplan:()=>{if(!curCar()){carSheet(null);return}closeSheet();planSheet(null)},
   editplan:el=>{const p=(S.plans||[]).find(x=>x.id===+el.dataset.id);if(p){closeSheet();planSheet(p)}},
+  plantick:async el=>{const id=+el.dataset.id,p=(S.plans||[]).find(x=>x.id===id);if(!p)return;const prev=p.done,on=!prev;p.done=on?today():null;if(on&&route==="plans")showDone=true;justTick=on?id:0;render();setTimeout(()=>{justTick=0},900);
+    const r=await act("plantick",{id,done:on,day:today()});if(!r.ok){p.done=prev;justTick=0;render();toast(errMsg(r),1);return}toast(t(on?"pl_ticked":"pl_unticked"))},
+  toggledone:()=>{showDone=!showDone;render()},
+  introx:()=>{LS.set("mini_intro","0");render()},
   plandone:el=>{const p=(S.plans||[]).find(x=>x.id===+el.dataset.id);if(p){closeSheet();entrySheet(null,null,p)}},
   ptype:el=>{pd.type=el.dataset.v;$$("#p-types .chip").forEach(b=>b.classList.toggle("on",b===el));$("#p-posf").hidden=!posTypeOk(pd.type)},
   toplan:()=>{const v=$("#e-title").value.trim(),ty=ed.type,car=$("#e-car")?+$("#e-car").value:ed.car,pos=posTypeOk(ty)?posStr():"";closeSheet();planSheet(null,{type:ty,title:v===t("dt_"+ty)?"":v,pos,car})},
@@ -997,7 +1211,7 @@ addEventListener("hashchange",()=>{const r=location.hash.replace("#/","");if(["h
 
 /* ---------- старт ---------- */
 (function init(){
-  {const sv=LS.get("mini_theme","");applyTheme(sv==="dark"||sv==="light"?sv:(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),!(sv==="dark"||sv==="light"))}document.documentElement.lang=lang;
+  {const sv=LS.get("mini_theme","");applyTheme(sv==="light"?"light":"dark",!(sv==="dark"||sv==="light"))}document.documentElement.lang=lang;
   const r=location.hash.replace("#/","");if(["home","log","plans","stats","me"].includes(r))route=r;
   render();
   load().then(()=>render());
